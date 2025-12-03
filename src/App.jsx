@@ -5,98 +5,98 @@ const JapaneseFlashcards = () => {
   // --- Initial Data ---
   const initialData = [
     // Verbs
-    { id: 1, jp: "しる", romaji: "Shiru", en: "to know", category: "Verb" },
-    { id: 2, jp: "しらない", romaji: "Shiranai", en: "don't know", category: "Verb" },
-    { id: 3, jp: "わかりました", romaji: "Wakarimashita", en: "understood", category: "Verb" },
-    { id: 4, jp: "する", romaji: "Suru", en: "to do", category: "Verb" },
-    { id: 5, jp: "いく", romaji: "Iku", en: "to go", category: "Verb" },
-    { id: 6, jp: "のむ", romaji: "Nomu", en: "to drink", category: "Verb" },
-    { id: 7, jp: "ねる", romaji: "Neru", en: "to sleep", category: "Verb" },
-    { id: 8, jp: "はなす / はなします", romaji: "Hanasu / Hanashimasu", en: "to speak", category: "Verb" },
-    { id: 9, jp: "しりません", romaji: "Shirimasen", en: "I don't know (polite)", category: "Verb" },
-    { id: 10, jp: "あげる", romaji: "Ageru", en: "to give", category: "Verb" },
-    { id: 11, jp: "うんてんする", romaji: "Unten suru", en: "to drive", category: "Verb" },
-    { id: 12, jp: "あそびます", romaji: "Asobimasu", en: "to play", category: "Verb" },
-    { id: 13, jp: "あるきます", romaji: "Arukimasu", en: "to walk", category: "Verb" },
-    { id: 14, jp: "いいます", romaji: "Iimasu", en: "to say", category: "Verb" },
-    { id: 15, jp: "おもいます", romaji: "Omoimasu", en: "to think", category: "Verb" },
-    { id: 16, jp: "かいます", romaji: "Kaimasu", en: "to buy", category: "Verb" },
-    { id: 17, jp: "いきたい", romaji: "Ikitai", en: "want to go", category: "Verb" },
-    { id: 18, jp: "しましょう", romaji: "Shimashō", en: "let's do (it)", category: "Verb" },
+    { id: 1, kanji: "知る", jp: "しる", romaji: "Shiru", en: "to know", category: "Verb" },
+    { id: 2, kanji: "知らない", jp: "しらない", romaji: "Shiranai", en: "don't know", category: "Verb" },
+    { id: 3, kanji: "分かりました", jp: "わかりました", romaji: "Wakarimashita", en: "understood", category: "Verb" },
+    { id: 4, kanji: "する", jp: "する", romaji: "Suru", en: "to do", category: "Verb" },
+    { id: 5, kanji: "行く", jp: "いく", romaji: "Iku", en: "to go", category: "Verb" },
+    { id: 6, kanji: "飲む", jp: "のむ", romaji: "Nomu", en: "to drink", category: "Verb" },
+    { id: 7, kanji: "寝る", jp: "ねる", romaji: "Neru", en: "to sleep", category: "Verb" },
+    { id: 8, kanji: "話す", jp: "はなす / はなします", romaji: "Hanasu / Hanashimasu", en: "to speak", category: "Verb" },
+    { id: 9, kanji: "知りません", jp: "しりません", romaji: "Shirimasen", en: "I don't know (polite)", category: "Verb" },
+    { id: 10, kanji: "あげる", jp: "あげる", romaji: "Ageru", en: "to give", category: "Verb" },
+    { id: 11, kanji: "運転する", jp: "うんてんする", romaji: "Unten suru", en: "to drive", category: "Verb" },
+    { id: 12, kanji: "遊びます", jp: "あそびます", romaji: "Asobimasu", en: "to play", category: "Verb" },
+    { id: 13, kanji: "歩きます", jp: "あるきます", romaji: "Arukimasu", en: "to walk", category: "Verb" },
+    { id: 14, kanji: "言います", jp: "いいます", romaji: "Iimasu", en: "to say", category: "Verb" },
+    { id: 15, kanji: "思います", jp: "おもいます", romaji: "Omoimasu", en: "to think", category: "Verb" },
+    { id: 16, kanji: "買います", jp: "かいます", romaji: "Kaimasu", en: "to buy", category: "Verb" },
+    { id: 17, kanji: "行きたい", jp: "いきたい", romaji: "Ikitai", en: "want to go", category: "Verb" },
+    { id: 18, kanji: "しましょう", jp: "しましょう", romaji: "Shimashō", en: "let's do (it)", category: "Verb" },
     
     // Adjectives
-    { id: 19, jp: "からい", romaji: "Karai", en: "spicy", category: "Adjective" },
-    { id: 20, jp: "いそがしい", romaji: "Isogashii", en: "busy", category: "Adjective" },
-    { id: 21, jp: "あつい", romaji: "Atsui", en: "hot", category: "Adjective" },
-    { id: 22, jp: "さむい", romaji: "Samui", en: "cold", category: "Adjective" },
-    { id: 23, jp: "おいしい", romaji: "Oishii", en: "tasty", category: "Adjective" },
-    { id: 24, jp: "むずかしい", romaji: "Muzukashii", en: "difficult", category: "Adjective" },
-    { id: 25, jp: "かなしい", romaji: "Kanashii", en: "sad", category: "Adjective" },
-    { id: 26, jp: "しずか", romaji: "Shizuka", en: "quiet", category: "Adjective" },
-    { id: 27, jp: "よかった", romaji: "Yokatta", en: "great, relieved", category: "Adjective" },
-    { id: 28, jp: "へた", romaji: "Heta", en: "bad at", category: "Adjective" },
-    { id: 29, jp: "ゆうめい", romaji: "Yūmei", en: "famous", category: "Adjective" },
-    { id: 30, jp: "きれい", romaji: "Kirei", en: "beautiful", category: "Adjective" },
-    { id: 31, jp: "すごい", romaji: "Sugoi", en: "amazing, great", category: "Adjective" },
-    { id: 32, jp: "すごく", romaji: "Sugoku", en: "very, extremely", category: "Adjective" },
-    { id: 33, jp: "うらやましい", romaji: "Urayamashii", en: "jealous", category: "Adjective" },
-    { id: 34, jp: "たのしい", romaji: "Tanoshii", en: "fun, enjoyable", category: "Adjective" },
+    { id: 19, kanji: "辛い", jp: "からい", romaji: "Karai", en: "spicy", category: "Adjective" },
+    { id: 20, kanji: "忙しい", jp: "いそがしい", romaji: "Isogashii", en: "busy", category: "Adjective" },
+    { id: 21, kanji: "熱い", jp: "あつい", romaji: "Atsui", en: "hot", category: "Adjective" },
+    { id: 22, kanji: "寒い", jp: "さむい", romaji: "Samui", en: "cold", category: "Adjective" },
+    { id: 23, kanji: "美味しい", jp: "おいしい", romaji: "Oishii", en: "tasty", category: "Adjective" },
+    { id: 24, kanji: "難しい", jp: "むずかしい", romaji: "Muzukashii", en: "difficult", category: "Adjective" },
+    { id: 25, kanji: "悲しい", jp: "かなしい", romaji: "Kanashii", en: "sad", category: "Adjective" },
+    { id: 26, kanji: "静か", jp: "しずか", romaji: "Shizuka", en: "quiet", category: "Adjective" },
+    { id: 27, kanji: "良かった", jp: "よかった", romaji: "Yokatta", en: "great, relieved", category: "Adjective" },
+    { id: 28, kanji: "下手", jp: "へた", romaji: "Heta", en: "bad at", category: "Adjective" },
+    { id: 29, kanji: "有名", jp: "ゆうめい", romaji: "Yūmei", en: "famous", category: "Adjective" },
+    { id: 30, kanji: "綺麗", jp: "きれい", romaji: "Kirei", en: "beautiful", category: "Adjective" },
+    { id: 31, kanji: "凄い", jp: "すごい", romaji: "Sugoi", en: "amazing, great", category: "Adjective" },
+    { id: 32, kanji: "凄く", jp: "すごく", romaji: "Sugoku", en: "very, extremely", category: "Adjective" },
+    { id: 33, kanji: "羨ましい", jp: "うらやましい", romaji: "Urayamashii", en: "jealous", category: "Adjective" },
+    { id: 34, kanji: "楽しい", jp: "たのしい", romaji: "Tanoshii", en: "fun, enjoyable", category: "Adjective" },
 
     // Nouns
-    { id: 35, jp: "なにか", romaji: "Nanika", en: "something, some", category: "Noun" },
-    { id: 36, jp: "さいきん", romaji: "Saikin", en: "recently, lately", category: "Noun" },
-    { id: 37, jp: "ぼく", romaji: "Boku", en: "me (male)", category: "Noun" },
-    { id: 38, jp: "わたし", romaji: "Watashi", en: "me (neutral/fem)", category: "Noun" },
-    { id: 39, jp: "しごと", romaji: "Shigoto", en: "work", category: "Noun" },
-    { id: 40, jp: "みなさん", romaji: "Mina-san", en: "everyone", category: "Noun" },
-    { id: 41, jp: "きょう", romaji: "Kyō", en: "today", category: "Noun" },
-    { id: 42, jp: "あめ", romaji: "Ame", en: "rain", category: "Noun" },
-    { id: 43, jp: "ここ", romaji: "Koko", en: "here", category: "Noun" },
-    { id: 44, jp: "これ", romaji: "Kore", en: "this", category: "Noun" },
-    { id: 45, jp: "それ", romaji: "Sore", en: "that", category: "Noun" },
-    { id: 46, jp: "うみ", romaji: "Umi", en: "the sea", category: "Noun" },
-    { id: 47, jp: "うち", romaji: "Uchi", en: "home / my place", category: "Noun" },
-    { id: 48, jp: "たくさん", romaji: "Takusan", en: "a lot, many", category: "Noun" },
-    { id: 49, jp: "おんがく", romaji: "Ongaku", en: "music", category: "Noun" },
-    { id: 50, jp: "ひと", romaji: "Hito", en: "person", category: "Noun" },
-    { id: 51, jp: "べんごし", romaji: "Bengoshi", en: "lawyer", category: "Noun" },
-    { id: 52, jp: "しんゆう", romaji: "Shinyū", en: "best friend", category: "Noun" },
-    { id: 53, jp: "あさごはん", romaji: "Asagohan", en: "breakfast", category: "Noun" },
-    { id: 54, jp: "じぶん", romaji: "Jibun", en: "myself", category: "Noun" },
-    { id: 55, jp: "あさ", romaji: "Asa", en: "morning", category: "Noun" },
-    { id: 56, jp: "よる", romaji: "Yoru", en: "evening", category: "Noun" },
-    { id: 57, jp: "てんき", romaji: "Tenki", en: "weather", category: "Noun" },
-    { id: 58, jp: "ゆき", romaji: "Yuki", en: "snow", category: "Noun" },
-    { id: 59, jp: "くもり", romaji: "Kumori", en: "cloudy", category: "Noun" },
-    { id: 60, jp: "はれ", romaji: "Hare", en: "sunny", category: "Noun" },
-    { id: 61, jp: "かばん", romaji: "Kaban", en: "bag", category: "Noun" },
-    { id: 62, jp: "たべもの", romaji: "Tabemono", en: "food", category: "Noun" },
-    { id: 63, jp: "やさい", romaji: "Yasai", en: "vegetables", category: "Noun" },
-    { id: 64, jp: "いちばん", romaji: "Ichiban", en: "first / favorite", category: "Noun" },
-    { id: 65, jp: "はんぶん", romaji: "Hanbun", en: "half", category: "Noun" },
-    { id: 66, jp: "かんせい", romaji: "Kansei", en: "finished/completed", category: "Noun" },
-    { id: 67, jp: "きっぷ", romaji: "Kippu", en: "ticket", category: "Noun" },
-    { id: 68, jp: "スマホ", romaji: "Sumaho", en: "cellphone", category: "Noun" },
+    { id: 35, kanji: "何か", jp: "なにか", romaji: "Nanika", en: "something, some", category: "Noun" },
+    { id: 36, kanji: "最近", jp: "さいきん", romaji: "Saikin", en: "recently, lately", category: "Noun" },
+    { id: 37, kanji: "僕", jp: "ぼく", romaji: "Boku", en: "me (male)", category: "Noun" },
+    { id: 38, kanji: "私", jp: "わたし", romaji: "Watashi", en: "me (neutral/fem)", category: "Noun" },
+    { id: 39, kanji: "仕事", jp: "しごと", romaji: "Shigoto", en: "work", category: "Noun" },
+    { id: 40, kanji: "皆さん", jp: "みなさん", romaji: "Mina-san", en: "everyone", category: "Noun" },
+    { id: 41, kanji: "今日", jp: "きょう", romaji: "Kyō", en: "today", category: "Noun" },
+    { id: 42, kanji: "雨", jp: "あめ", romaji: "Ame", en: "rain", category: "Noun" },
+    { id: 43, kanji: "ここ", jp: "ここ", romaji: "Koko", en: "here", category: "Noun" },
+    { id: 44, kanji: "これ", jp: "これ", romaji: "Kore", en: "this", category: "Noun" },
+    { id: 45, kanji: "それ", jp: "それ", romaji: "Sore", en: "that", category: "Noun" },
+    { id: 46, kanji: "海", jp: "うみ", romaji: "Umi", en: "the sea", category: "Noun" },
+    { id: 47, kanji: "家", jp: "うち", romaji: "Uchi", en: "home / my place", category: "Noun" },
+    { id: 48, kanji: "沢山", jp: "たくさん", romaji: "Takusan", en: "a lot, many", category: "Noun" },
+    { id: 49, kanji: "音楽", jp: "おんがく", romaji: "Ongaku", en: "music", category: "Noun" },
+    { id: 50, kanji: "人", jp: "ひと", romaji: "Hito", en: "person", category: "Noun" },
+    { id: 51, kanji: "弁護士", jp: "べんごし", romaji: "Bengoshi", en: "lawyer", category: "Noun" },
+    { id: 52, kanji: "親友", jp: "しんゆう", romaji: "Shinyū", en: "best friend", category: "Noun" },
+    { id: 53, kanji: "朝ごはん", jp: "あさごはん", romaji: "Asagohan", en: "breakfast", category: "Noun" },
+    { id: 54, kanji: "自分", jp: "じぶん", romaji: "Jibun", en: "myself", category: "Noun" },
+    { id: 55, kanji: "朝", jp: "あさ", romaji: "Asa", en: "morning", category: "Noun" },
+    { id: 56, kanji: "夜", jp: "よる", romaji: "Yoru", en: "evening", category: "Noun" },
+    { id: 57, kanji: "天気", jp: "てんき", romaji: "Tenki", en: "weather", category: "Noun" },
+    { id: 58, kanji: "雪", jp: "ゆき", romaji: "Yuki", en: "snow", category: "Noun" },
+    { id: 59, kanji: "曇り", jp: "くもり", romaji: "Kumori", en: "cloudy", category: "Noun" },
+    { id: 60, kanji: "晴れ", jp: "はれ", romaji: "Hare", en: "sunny", category: "Noun" },
+    { id: 61, kanji: "鞄", jp: "かばん", romaji: "Kaban", en: "bag", category: "Noun" },
+    { id: 62, kanji: "食べ物", jp: "たべもの", romaji: "Tabemono", en: "food", category: "Noun" },
+    { id: 63, kanji: "野菜", jp: "やさい", romaji: "Yasai", en: "vegetables", category: "Noun" },
+    { id: 64, kanji: "一番", jp: "いちばん", romaji: "Ichiban", en: "first / favorite", category: "Noun" },
+    { id: 65, kanji: "半分", jp: "はんぶん", romaji: "Hanbun", en: "half", category: "Noun" },
+    { id: 66, kanji: "完成", jp: "かんせい", romaji: "Kansei", en: "finished/completed", category: "Noun" },
+    { id: 67, kanji: "切符", jp: "きっぷ", romaji: "Kippu", en: "ticket", category: "Noun" },
+    { id: 68, kanji: "スマホ", jp: "スマホ", romaji: "Sumaho", en: "cellphone", category: "Noun" },
     
     // Others/Phrases
-    { id: 69, jp: "こんにちは", romaji: "Konnichiwa", en: "hello", category: "Other" },
-    { id: 70, jp: "あんまり", romaji: "Anmari", en: "not much", category: "Other" },
-    { id: 71, jp: "らしい", romaji: "Rashii", en: "apparently, it seems", category: "Other" },
-    { id: 72, jp: "ほしい", romaji: "Hoshii", en: "want", category: "Other" },
-    { id: 73, jp: "くらべ", romaji: "Kurabe", en: "compare", category: "Other" },
-    { id: 74, jp: "ほとんど", romaji: "Hotondo", en: "almost", category: "Other" },
-    { id: 75, jp: "どうですか", romaji: "Dō desu ka", en: "How about you?", category: "Other" },
-    { id: 76, jp: "だけ", romaji: "Dake", en: "only / a little", category: "Other" },
-    { id: 77, jp: "ぐらい", romaji: "Gurai", en: "(about) time/amount", category: "Other" },
-    { id: 78, jp: "つぎ いきましょう", romaji: "Tsugi ikimashō", en: "keep going / let's go next", category: "Other" },
-    { id: 79, jp: "たとえば", romaji: "Tatoeba", en: "for example", category: "Other" },
-    { id: 80, jp: "いま", romaji: "Ima", en: "now", category: "Other" },
-    { id: 81, jp: "まだ", romaji: "Mada", en: "not yet", category: "Other" },
-    { id: 82, jp: "たまに", romaji: "Tamani", en: "sometimes / occasionally", category: "Other" },
-    { id: 83, jp: "かかります", romaji: "Kakarimasu", en: "it takes (time/money)", category: "Other" },
-    { id: 84, jp: "きのう", romaji: "Kinō", en: "yesterday", category: "Other" },
-    { id: 85, jp: "あした", romaji: "Ashita", en: "tomorrow", category: "Other" },
-    { id: 86, jp: "ゆっくり", romaji: "Yukkuri", en: "slowly", category: "Other" },
+    { id: 69, kanji: "こんにちは", jp: "こんにちは", romaji: "Konnichiwa", en: "hello", category: "Other" },
+    { id: 70, kanji: "あんまり", jp: "あんまり", romaji: "Anmari", en: "not much", category: "Other" },
+    { id: 71, kanji: "らしい", jp: "らしい", romaji: "Rashii", en: "apparently, it seems", category: "Other" },
+    { id: 72, kanji: "欲しい", jp: "ほしい", romaji: "Hoshii", en: "want", category: "Other" },
+    { id: 73, kanji: "比べ", jp: "くらべ", romaji: "Kurabe", en: "compare", category: "Other" },
+    { id: 74, kanji: "殆ど", jp: "ほとんど", romaji: "Hotondo", en: "almost", category: "Other" },
+    { id: 75, kanji: "どうですか", jp: "どうですか", romaji: "Dō desu ka", en: "How about you?", category: "Other" },
+    { id: 76, kanji: "だけ", jp: "だけ", romaji: "Dake", en: "only / a little", category: "Other" },
+    { id: 77, kanji: "ぐらい", jp: "ぐらい", romaji: "Gurai", en: "(about) time/amount", category: "Other" },
+    { id: 78, kanji: "次行きましょう", jp: "つぎ いきましょう", romaji: "Tsugi ikimashō", en: "keep going / let's go next", category: "Other" },
+    { id: 79, kanji: "例えば", jp: "たとえば", romaji: "Tatoeba", en: "for example", category: "Other" },
+    { id: 80, kanji: "今", jp: "いま", romaji: "Ima", en: "now", category: "Other" },
+    { id: 81, kanji: "まだ", jp: "まだ", romaji: "Mada", en: "not yet", category: "Other" },
+    { id: 82, kanji: "たまに", jp: "たまに", romaji: "Tamani", en: "sometimes / occasionally", category: "Other" },
+    { id: 83, kanji: "かかります", jp: "かかります", romaji: "Kakarimasu", en: "it takes (time/money)", category: "Other" },
+    { id: 84, kanji: "昨日", jp: "きのう", romaji: "Kinō", en: "yesterday", category: "Other" },
+    { id: 85, kanji: "明日", jp: "あした", romaji: "Ashita", en: "tomorrow", category: "Other" },
+    { id: 86, kanji: "ゆっくり", jp: "ゆっくり", romaji: "Yukkuri", en: "slowly", category: "Other" },
   ];
 
   // --- State ---
@@ -119,7 +119,7 @@ const JapaneseFlashcards = () => {
   const [filterCategory, setFilterCategory] = useState('All');
   
   // New Card Form State
-  const [newCard, setNewCard] = useState({ jp: '', romaji: '', en: '', category: 'Noun' });
+  const [newCard, setNewCard] = useState({ kanji: '', jp: '', romaji: '', en: '', category: 'Noun' });
   
   // Import State
   const [importText, setImportText] = useState('');
@@ -198,10 +198,12 @@ const JapaneseFlashcards = () => {
     e.preventDefault();
     const cardToAdd = {
       id: Date.now(),
-      ...newCard
+      ...newCard,
+      // Fallback kanji to hiragana if not provided
+      kanji: newCard.kanji || newCard.jp
     };
     setCards([...cards, cardToAdd]);
-    setNewCard({ jp: '', romaji: '', en: '', category: 'Noun' });
+    setNewCard({ kanji: '', jp: '', romaji: '', en: '', category: 'Noun' });
     alert('Card Added Successfully!');
   };
 
@@ -215,22 +217,33 @@ const JapaneseFlashcards = () => {
       if (!line.trim()) return;
       // Attempt to parse "Japanese - Romaji - English" or similar
       // Supports separators: " - ", " – ", ": ", "\t", ","
-      // Regex tries to find 3 parts first
       
-      // Naive split first:
+      // Try to detect format with Kanji: Kanji - Hiragana - Romaji - English
       let parts = line.split(/[-–:\t,]+/).map(s => s.trim()).filter(s => s.length > 0);
       
-      if (parts.length >= 3) {
+      if (parts.length >= 4) {
          newCards.push({
            id: `temp-${Date.now()}-${Math.random()}`,
-           jp: parts[0],
+           kanji: parts[0],
+           jp: parts[1],
+           romaji: parts[2],
+           en: parts.slice(3).join(', '), 
+           category: 'Other' 
+         });
+      } else if (parts.length === 3) {
+         // Assume: Hiragana/Kanji - Romaji - English (Standard old format)
+         newCards.push({
+           id: `temp-${Date.now()}-${Math.random()}`,
+           kanji: parts[0], // Set kanji same as input
+           jp: parts[0],    // Set reading same as input (user can edit later)
            romaji: parts[1],
-           en: parts.slice(2).join(', '), 
+           en: parts[2],
            category: 'Other' 
          });
       } else if (parts.length === 2) {
          newCards.push({
            id: `temp-${Date.now()}-${Math.random()}`,
+           kanji: parts[0],
            jp: parts[0],
            romaji: '',
            en: parts[1],
@@ -348,9 +361,17 @@ const JapaneseFlashcards = () => {
               <div className="absolute inset-0 backface-hidden bg-white border-2 border-pink-100 rounded-3xl shadow-xl flex flex-col items-center justify-center p-8 text-center hover:border-pink-300 transition-colors">
                 <div className="flex-1 flex flex-col items-center justify-center">
                   <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4 font-sans leading-tight">
-                    {currentCard.jp}
+                    {/* Display Kanji with Hiragana (Furigana) above */}
+                    {currentCard.kanji && currentCard.kanji !== currentCard.jp ? (
+                      <div className="flex flex-col items-center">
+                        <span className="text-lg md:text-xl text-gray-500 font-medium mb-1">{currentCard.jp}</span>
+                        <span>{currentCard.kanji}</span>
+                      </div>
+                    ) : (
+                      <span>{currentCard.jp}</span>
+                    )}
                   </h2>
-                  <p className="text-lg text-gray-400 font-medium tracking-widest uppercase">Japanese</p>
+                  <p className="text-lg text-gray-400 font-medium tracking-widest uppercase mt-2">Japanese</p>
                 </div>
                 <div className="mt-4 text-gray-300 text-sm flex items-center gap-1">
                   <RotateCcw size={14} /> Tap to flip
@@ -427,7 +448,17 @@ const JapaneseFlashcards = () => {
         {activeTab === 'form' ? (
             <form onSubmit={handleAddCard} className="space-y-4 animate-in fade-in slide-in-from-bottom-2">
                 <div>
-                <label className="block text-sm font-medium text-gray-600 mb-1">Japanese (Hiragana/Kanji)</label>
+                <label className="block text-sm font-medium text-gray-600 mb-1">Kanji (Optional)</label>
+                <input 
+                    type="text" 
+                    value={newCard.kanji}
+                    onChange={(e) => setNewCard({...newCard, kanji: e.target.value})}
+                    className="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-pink-300 focus:border-pink-300 outline-none transition-all"
+                    placeholder="e.g. 食べる"
+                />
+                </div>
+                <div>
+                <label className="block text-sm font-medium text-gray-600 mb-1">Hiragana (Reading)</label>
                 <input 
                     required
                     type="text" 
@@ -438,7 +469,7 @@ const JapaneseFlashcards = () => {
                 />
                 </div>
                 <div>
-                <label className="block text-sm font-medium text-gray-600 mb-1">Romaji (Reading)</label>
+                <label className="block text-sm font-medium text-gray-600 mb-1">Romaji</label>
                 <input 
                     required
                     type="text" 
@@ -484,16 +515,17 @@ const JapaneseFlashcards = () => {
                 {parsedCards.length === 0 ? (
                     <>
                     <p className="text-sm text-gray-500 mb-4">
-                        Paste a list of words below. Format: <strong>Japanese - Romaji - English</strong>
+                        Paste a list of words. <br/>
+                        Format: <strong>Kanji - Hiragana - Romaji - English</strong> <br/>
+                        <span className="text-xs text-gray-400">(Or just Japanese - Romaji - English)</span>
                     </p>
                     <textarea
                         value={importText}
                         onChange={(e) => setImportText(e.target.value)}
                         className="w-full h-40 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-pink-300 focus:border-pink-300 outline-none transition-all mb-4 text-sm font-mono"
                         placeholder={`Example:
-あるきます - Arukimasu - to walk
-いいます, Iimasu, to say
-かいます - Kaimasu - to buy`}
+食べる - たべる - Taberu - to eat
+行く - いく - Iku - to go`}
                     />
                     <button 
                         onClick={handleBulkImport}
@@ -513,7 +545,12 @@ const JapaneseFlashcards = () => {
                     <div className="max-h-60 overflow-y-auto border border-gray-100 rounded-xl mb-4 bg-gray-50 p-2">
                         {parsedCards.map((card, idx) => (
                         <div key={idx} className="flex items-center justify-between p-2 border-b border-gray-200 last:border-0 text-sm">
-                            <span className="font-bold text-gray-800">{card.jp}</span>
+                            <div className="flex flex-col">
+                                <span className="font-bold text-gray-800">{card.kanji || card.jp}</span>
+                                {card.kanji && card.kanji !== card.jp && (
+                                    <span className="text-xs text-gray-400">{card.jp}</span>
+                                )}
+                            </div>
                             <ArrowRight size={12} className="text-gray-400 mx-2"/>
                             <span className="text-gray-600 truncate flex-1">{card.en}</span>
                             <span className="text-[10px] bg-white border px-1 rounded text-gray-400">{card.category}</span>
@@ -549,8 +586,11 @@ const JapaneseFlashcards = () => {
         {[...cards].sort((a, b) => a.id - b.id).map((card, idx) => (
           <div key={idx} className="flex justify-between items-center p-3 border-b border-gray-50 hover:bg-pink-50 rounded-lg transition-colors group">
             <div>
-              <p className="font-bold text-gray-800">{card.jp}</p>
-              <p className="text-xs text-gray-500">{card.romaji}</p>
+              <p className="font-bold text-gray-800 text-lg">{card.kanji || card.jp}</p>
+              {card.kanji && card.kanji !== card.jp && (
+                  <p className="text-xs text-pink-500">{card.jp}</p>
+              )}
+              <p className="text-xs text-gray-400">{card.romaji}</p>
             </div>
             <div className="text-right flex items-center gap-3">
               <div>
