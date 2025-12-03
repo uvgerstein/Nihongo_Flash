@@ -265,8 +265,15 @@ const JapaneseFlashcards = () => {
     <div className="flex flex-col items-center justify-center min-h-[70vh] animate-in fade-in zoom-in-95 duration-500">
       <div className="bg-white p-8 md:p-12 rounded-3xl shadow-2xl border border-pink-100 max-w-lg w-full text-center mx-4">
         <div className="mb-8 flex justify-center">
-          <div className="bg-pink-50 p-6 rounded-full shadow-inner">
-            <Book className="text-pink-500 w-20 h-20" strokeWidth={1.5} />
+          <div className="relative">
+            <img 
+              src="/yuvi.jpg" 
+              alt="Yuvi" 
+              className="w-32 h-32 rounded-full object-cover shadow-lg border-4 border-pink-200"
+            />
+            <div className="absolute -bottom-2 -right-2 bg-pink-500 p-2 rounded-full shadow-md">
+              <Book className="text-white w-5 h-5" />
+            </div>
           </div>
         </div>
         
