@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, Shuffle, RotateCcw, ChevronLeft, ChevronRight, Book, Check, Save, Trash2, Upload, ArrowRight, Type, FileText } from 'lucide-react';
+import { Plus, Shuffle, RotateCcw, ChevronLeft, ChevronRight, Book, Check, Save, Trash2, Upload, ArrowRight, Type, FileText, Sparkles } from 'lucide-react';
 
 const JapaneseFlashcards = () => {
   // --- Initial Data ---
@@ -115,7 +115,7 @@ const JapaneseFlashcards = () => {
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
-  const [viewMode, setViewMode] = useState('study'); // 'study', 'list', 'add'
+  const [viewMode, setViewMode] = useState('welcome'); // 'welcome', 'study', 'list', 'add'
   const [filterCategory, setFilterCategory] = useState('All');
   
   // New Card Form State
@@ -260,6 +260,54 @@ const JapaneseFlashcards = () => {
   };
 
   // --- Main Render Components ---
+
+  const WelcomeView = () => (
+    <div className="flex flex-col items-center justify-center min-h-[70vh] animate-in fade-in zoom-in-95 duration-500">
+      <div className="bg-white p-8 md:p-12 rounded-3xl shadow-2xl border border-pink-100 max-w-lg w-full text-center mx-4">
+        <div className="mb-8 flex justify-center">
+          <div className="bg-pink-50 p-6 rounded-full shadow-inner">
+            <Book className="text-pink-500 w-20 h-20" strokeWidth={1.5} />
+          </div>
+        </div>
+        
+        <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4 font-sans tracking-tight">
+          Yuvi&apos;s Nihongo
+          <span className="block text-pink-500 mt-1">Flash Cards</span>
+        </h1>
+        
+        <p className="text-gray-500 text-lg mb-10 leading-relaxed">
+          Your personal space to master Japanese vocabulary. <br/>
+          <span className="text-sm font-medium bg-pink-50 text-pink-600 px-3 py-1 rounded-full mt-2 inline-block">
+            {cards.length} words in deck
+          </span>
+        </p>
+        
+        <div className="space-y-4">
+          <button 
+            onClick={() => setViewMode('study')}
+            className="w-full py-4 bg-pink-600 text-white font-bold rounded-xl shadow-lg hover:bg-pink-700 hover:shadow-pink-300/50 transition-all transform hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-3 text-lg group"
+          >
+            <Sparkles className="group-hover:animate-spin-slow" /> Start Studying
+          </button>
+          
+          <div className="grid grid-cols-2 gap-3">
+            <button 
+              onClick={() => setViewMode('list')}
+              className="py-3 bg-white border-2 border-gray-100 text-gray-600 font-bold rounded-xl hover:border-pink-200 hover:bg-pink-50 hover:text-pink-600 transition-all flex items-center justify-center gap-2"
+            >
+              <Book size={18} /> Dictionary
+            </button>
+            <button 
+              onClick={() => setViewMode('add')}
+              className="py-3 bg-white border-2 border-gray-100 text-gray-600 font-bold rounded-xl hover:border-pink-200 hover:bg-pink-50 hover:text-pink-600 transition-all flex items-center justify-center gap-2"
+            >
+              <Plus size={18} /> Add Words
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 
   const StudyView = () => (
     <div className="flex flex-col items-center justify-center w-full max-w-md mx-auto min-h-[500px]">
@@ -518,33 +566,38 @@ const JapaneseFlashcards = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 to-white font-sans text-gray-800 p-4 md:p-8">
       
-      {/* Header */}
-      <header className="max-w-2xl mx-auto flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
-        <div className="flex items-center gap-2">
-          <Book className="text-pink-600" size={32} />
-          <div>
-            <h1 className="text-2xl font-bold text-gray-800 tracking-tight">Sakura Cards</h1>
-            <p className="text-xs text-gray-500 font-medium">Japanese Vocabulary Practice</p>
+      {/* Header - Only show when NOT in welcome mode */}
+      {viewMode !== 'welcome' && (
+        <header className="max-w-2xl mx-auto flex flex-col md:flex-row justify-between items-center mb-8 gap-4 animate-in fade-in slide-in-from-top-4">
+          <div 
+            className="flex items-center gap-2 cursor-pointer group" 
+            onClick={() => setViewMode('welcome')}
+          >
+            <Book className="text-pink-600 group-hover:scale-110 transition-transform" size={32} />
+            <div>
+              <h1 className="text-xl font-bold text-gray-800 tracking-tight group-hover:text-pink-600 transition-colors">Yuvi&apos;s Nihongo</h1>
+              <p className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Flash Cards</p>
+            </div>
           </div>
-        </div>
-        
-        {/* Navigation Tabs */}
-        <div className="flex bg-white p-1 rounded-full shadow-sm border border-gray-200 overflow-x-auto max-w-full">
-          {['study', 'list', 'add'].map((mode) => (
-            <button 
-              key={mode}
-              onClick={() => setViewMode(mode)}
-              className={`px-4 py-2 rounded-full text-sm font-bold transition-all capitalize whitespace-nowrap ${viewMode === mode ? 'bg-pink-100 text-pink-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
-            >
-              {mode === 'add' ? 'Add Words' : mode}
-            </button>
-          ))}
-        </div>
-      </header>
+          
+          {/* Navigation Tabs */}
+          <div className="flex bg-white p-1 rounded-full shadow-sm border border-gray-200 overflow-x-auto max-w-full">
+            {['study', 'list', 'add'].map((mode) => (
+              <button 
+                key={mode}
+                onClick={() => setViewMode(mode)}
+                className={`px-4 py-2 rounded-full text-sm font-bold transition-all capitalize whitespace-nowrap ${viewMode === mode ? 'bg-pink-100 text-pink-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+              >
+                {mode === 'add' ? 'Add Words' : mode}
+              </button>
+            ))}
+          </div>
+        </header>
+      )}
 
       {/* Category Filter (Only visible in Study/List mode) */}
       {(viewMode === 'study' || viewMode === 'list') && (
-        <div className="max-w-md mx-auto mb-6 flex justify-center gap-2 flex-wrap">
+        <div className="max-w-md mx-auto mb-6 flex justify-center gap-2 flex-wrap animate-in fade-in slide-in-from-top-2">
           {['All', 'Verb', 'Adjective', 'Noun', 'Other'].map(cat => (
             <button
               key={cat}
@@ -559,6 +612,7 @@ const JapaneseFlashcards = () => {
 
       {/* Main Content Area */}
       <main className="max-w-2xl mx-auto">
+        {viewMode === 'welcome' && <WelcomeView />}
         {viewMode === 'study' && <StudyView />}
         {viewMode === 'list' && <ListView />}
         {viewMode === 'add' && <AddWordsView />}
@@ -576,6 +630,13 @@ const JapaneseFlashcards = () => {
         }
         .rotate-y-180 {
           transform: rotateY(180deg);
+        }
+        .animate-spin-slow {
+          animation: spin 3s linear infinite;
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
         }
       `}</style>
     </div>
